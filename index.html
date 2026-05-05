@@ -1,0 +1,1574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Literary Studies Reviewer — Sessions 25, LT7, LT9</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1208;
+        --parchment: #f5efe3;
+        --cream: #faf6ee;
+        --gold: #c8922a;
+        --rust: #a63d2f;
+        --sage: #4a6741;
+        --slate: #3d4f5c;
+        --soft: #e8dfc8;
+        --muted: #7a6e5f;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Lora", Georgia, serif;
+        min-height: 100vh;
+      }
+      .topbar {
+        height: 4px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--gold) 0px,
+          var(--gold) 30px,
+          var(--ink) 30px,
+          var(--ink) 32px
+        );
+      }
+      header {
+        background: var(--ink);
+        color: var(--parchment);
+        padding: 2.5rem 2rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      header::before {
+        content: "❧";
+        position: absolute;
+        font-size: 18rem;
+        opacity: 0.04;
+        top: -3rem;
+        left: -2rem;
+        color: var(--gold);
+        pointer-events: none;
+      }
+      header h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        margin-bottom: 0.4rem;
+      }
+      header p {
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-top: 0.5rem;
+      }
+      .score-display {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+      .score-pill {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.9rem;
+        border: 1px solid rgba(200, 146, 42, 0.4);
+        color: var(--gold);
+        border-radius: 2px;
+      }
+      .score-pill span {
+        color: var(--parchment);
+        font-weight: 500;
+      }
+
+      nav {
+        display: flex;
+        gap: 0;
+        background: var(--soft);
+        border-bottom: 2px solid var(--ink);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      nav::-webkit-scrollbar {
+        display: none;
+      }
+      nav button {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.4rem;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        border-right: 1px solid #d4c9b0;
+        white-space: nowrap;
+        transition: all 0.2s;
+        position: relative;
+      }
+      nav button::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gold);
+        transform: scaleX(0);
+        transition: transform 0.2s;
+      }
+      nav button:hover {
+        color: var(--ink);
+        background: rgba(200, 146, 42, 0.08);
+      }
+      nav button.active {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      nav button.active::after {
+        transform: scaleX(1);
+      }
+
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+      }
+      .tab-panel {
+        display: none;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+
+      /* NOTES */
+      .session-card {
+        background: white;
+        border: 1px solid #ddd5be;
+        border-radius: 2px;
+        margin-bottom: 1.5rem;
+        box-shadow: 2px 2px 0 #e0d5c0;
+        overflow: hidden;
+      }
+      .session-header {
+        background: var(--ink);
+        color: var(--parchment);
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        user-select: none;
+      }
+      .session-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .session-header .tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+        text-transform: uppercase;
+      }
+      .session-body {
+        padding: 1.5rem;
+        display: none;
+      }
+      .session-body.open {
+        display: block;
+      }
+      .session-body h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        color: var(--rust);
+        margin: 1.2rem 0 0.5rem;
+        border-left: 3px solid var(--gold);
+        padding-left: 0.6rem;
+      }
+      .session-body h3:first-child {
+        margin-top: 0;
+      }
+      .session-body p {
+        font-size: 0.92rem;
+        line-height: 1.75;
+        color: #3a3228;
+        margin-bottom: 0.7rem;
+      }
+      .session-body ul {
+        padding-left: 1.3rem;
+        margin-bottom: 0.7rem;
+      }
+      .session-body ul li {
+        font-size: 0.92rem;
+        line-height: 1.7;
+        color: #3a3228;
+        margin-bottom: 0.3rem;
+      }
+      .quote-block {
+        background: var(--parchment);
+        border-left: 4px solid var(--gold);
+        padding: 1rem 1.2rem;
+        margin: 1rem 0;
+        font-style: italic;
+        font-size: 0.9rem;
+        line-height: 1.8;
+        color: #4a3f30;
+      }
+      .key-term {
+        display: inline-block;
+        background: var(--ink);
+        color: var(--gold);
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        padding: 0.15rem 0.5rem;
+        border-radius: 2px;
+        margin: 0.2rem 0.1rem;
+        text-transform: uppercase;
+      }
+
+      /* SHARED QUIZ */
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        margin-bottom: 0.3rem;
+        color: var(--ink);
+      }
+      .section-sub {
+        font-family: "DM Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 1.8rem;
+      }
+      .progress-bar {
+        height: 4px;
+        background: var(--soft);
+        margin-bottom: 1.5rem;
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: var(--gold);
+        transition: width 0.4s ease;
+      }
+      .score-badge {
+        font-family: "DM Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .final-score {
+        font-family: "DM Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--sage);
+        font-weight: 500;
+      }
+      .btn {
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0.6rem 1.4rem;
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: var(--parchment);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn:hover {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--ink);
+      }
+      .btn.outline {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn.outline:hover {
+        background: var(--ink);
+        color: var(--parchment);
+      }
+      .quiz-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      /* TRUE/FALSE */
+      .q-card {
+        background: white;
+        border: 1px solid #ddd5be;
+        border-radius: 2px;
+        padding: 1.4rem 1.5rem;
+        margin-bottom: 1.2rem;
+        box-shadow: 2px 2px 0 #e8dfc8;
+        transition: border-color 0.2s;
+      }
+      .q-card.correct {
+        border-color: var(--sage);
+      }
+      .q-card.incorrect {
+        border-color: var(--rust);
+      }
+      .q-num {
+        font-family: "DM Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--gold);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+      .q-text {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .tf-options {
+        display: flex;
+        gap: 0.6rem;
+      }
+      .tf-btn {
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.5rem 1.3rem;
+        border: 1.5px solid #d4c9b0;
+        background: var(--cream);
+        cursor: pointer;
+        transition: all 0.15s;
+        color: var(--ink);
+        border-radius: 2px;
+      }
+      .tf-btn:hover {
+        border-color: var(--gold);
+        background: var(--parchment);
+      }
+      .tf-btn.sel-true,
+      .tf-btn.sel-false {
+        border-color: var(--slate);
+        background: #eef2f5;
+        color: var(--slate);
+      }
+      .tf-btn.result-correct {
+        border-color: var(--sage);
+        background: #eaf5e8;
+        color: var(--sage);
+        font-weight: 500;
+      }
+      .tf-btn.result-wrong {
+        border-color: var(--rust);
+        background: #fbeae8;
+        color: var(--rust);
+      }
+      .feedback {
+        margin-top: 0.7rem;
+        font-size: 0.85rem;
+        font-style: italic;
+        color: var(--muted);
+        display: none;
+        line-height: 1.5;
+      }
+      .feedback.show {
+        display: block;
+      }
+      .feedback.correct {
+        color: var(--sage);
+      }
+      .feedback.wrong {
+        color: var(--rust);
+      }
+
+      /* MATCHING */
+      .matching-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .match-col-title {
+        font-family: "DM Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 0.7rem;
+        border-bottom: 1px solid var(--soft);
+        padding-bottom: 0.4rem;
+      }
+      .match-item {
+        background: white;
+        border: 1.5px solid #d4c9b0;
+        border-radius: 2px;
+        padding: 0.7rem 1rem;
+        font-size: 0.88rem;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        transition: all 0.15s;
+        line-height: 1.4;
+        min-height: 3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .match-item:hover {
+        border-color: var(--gold);
+        background: var(--parchment);
+      }
+      .match-item.selected {
+        border-color: var(--slate);
+        background: #eef2f5;
+      }
+      .match-item.matched {
+        border-color: var(--sage);
+        background: #eaf5e8;
+        color: var(--sage);
+        cursor: default;
+      }
+      .match-item.wrong-match {
+        border-color: var(--rust);
+        background: #fbeae8;
+        animation: shake 0.3s;
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-6px);
+        }
+        75% {
+          transform: translateX(6px);
+        }
+      }
+      .match-letter {
+        font-family: "DM Mono", monospace;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--gold);
+        min-width: 1.2rem;
+        flex-shrink: 0;
+      }
+      .match-final {
+        margin-top: 1rem;
+        font-family: "DM Mono", monospace;
+        font-size: 0.82rem;
+        color: var(--sage);
+      }
+
+      @media (max-width: 600px) {
+        .matching-grid {
+          grid-template-columns: 1fr;
+        }
+        nav button {
+          padding: 0.7rem 1rem;
+          font-size: 0.65rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar"></div>
+    <header>
+      <h1>Literary Studies<br /><em>Course Reviewer</em></h1>
+      <p>Session 25 · LT 7 · LT 9 &nbsp;|&nbsp; Quizon, PhD</p>
+      <div class="score-display">
+        <div class="score-pill">
+          True/False: <span id="hdr-tf">0 / 30</span>
+        </div>
+        <div class="score-pill">Matching: <span id="hdr-mt">0 / 25</span></div>
+        <div class="score-pill">Total: <span id="hdr-tot">0 / 55</span></div>
+      </div>
+    </header>
+
+    <nav>
+      <button class="active" onclick="showTab('notes', this)">
+        Study Notes
+      </button>
+      <button onclick="showTab('tf', this)">True or False</button>
+      <button onclick="showTab('match', this)">Matching Type</button>
+    </nav>
+
+    <main>
+      <!-- ==================== NOTES ==================== -->
+      <div id="tab-notes" class="tab-panel active">
+        <!-- SESSION 25 -->
+        <div class="session-card">
+          <div class="session-header" onclick="toggleSession(this)">
+            <h2>
+              Session 25 — Hyperreality, Audit Culture & Post-Emotional Society
+            </h2>
+            <span class="tag">Black Mirror: Nosedive ▾</span>
+          </div>
+          <div class="session-body open">
+            <h3>Postmodernism — Overview</h3>
+            <p>
+              Postmodernism is an intellectual and cultural movement that
+              emerged in the mid-to-late 20th century as a skeptical reaction to
+              modernism. While modernism championed reason, progress, and
+              universal truth, postmodernism challenges these foundations —
+              arguing that reality is subjective and truth is socially
+              constructed.
+            </p>
+            <ul>
+              <li>
+                <strong>Rejection of Grand Narratives:</strong> Dismisses large
+                overarching stories (Marxism, religion, scientific progress)
+                that claim to explain all of human history and experience.
+              </li>
+              <li>
+                <strong>Subjectivity &amp; Relativism:</strong> No objective
+                reality exists; meaning is always context-dependent.
+              </li>
+              <li>
+                <strong>Irony &amp; Playfulness:</strong> Uses parody and satire
+                to subvert traditional authority.
+              </li>
+              <li>
+                <strong>Deconstruction (Derrida):</strong> Reveals the internal
+                contradictions and instability of meaning in texts and systems.
+              </li>
+            </ul>
+            <p>
+              The three eras can be summarized: Premodern — "God made it this
+              way." Modern — "We are authors of our own progress." Postmodern —
+              fragmented, no stable meaning.
+            </p>
+
+            <h3>Baudrillard — Simulacra and Simulation</h3>
+            <p>
+              <span class="key-term">Simulacra</span> is a copy or
+              representation that no longer has a real original, or never had
+              one to begin with. Over time, copies stop referring to reality and
+              instead refer only to other copies or signs.
+            </p>
+            <ul>
+              <li>
+                <strong>A photograph of a person</strong> → a copy of a real
+                individual.
+              </li>
+              <li>
+                <strong>A filtered Instagram persona</strong> → a carefully
+                constructed image with no clear original self behind it.
+              </li>
+              <li>
+                <strong>A brand lifestyle</strong> (luxury, "happiness,"
+                "success") → an idea circulating through images and ads, not
+                tied to any lived reality.
+              </li>
+              <li>
+                <strong>Artificial "apple flavor"</strong> → refers not to real
+                apples but to the idea of <em>appleness</em>.
+              </li>
+            </ul>
+
+            <h3>Hyperreality</h3>
+            <p>
+              <span class="key-term">Hyperreality</span> is the collapse of the
+              real and its representation. Theme parks, televised wars,
+              advertising, and digital environments do not simply depict reality
+              — they produce a heightened, curated version that becomes the
+              standard against which reality itself is measured.
+            </p>
+            <div class="quote-block">
+              Individuals and societies navigate a world of models, codes, and
+              media images whose relation to any underlying "truth" is
+              impossible to fix.
+            </div>
+
+            <h3>Simulacra &amp; Hyperreality in <em>Nosedive</em></h3>
+            <ul>
+              <li>
+                <strong>The curated self as a simulacrum:</strong> Lacie
+                performs a version of herself with no authentic original — her
+                smile, warmth, and social media posts are constructed images.
+              </li>
+              <li>
+                <strong>Lacie as a hyperreal subject:</strong> She performs
+                happiness as a script; the performance becomes more real than
+                any genuine feeling.
+              </li>
+              <li>
+                <strong>Ratings as truth-producing systems:</strong> Numerical
+                scores simulate "likability" and "worth" but actually construct
+                social reality and determine life outcomes.
+              </li>
+              <li>
+                <strong>Emotional breakdown as rupture:</strong> Lacie's
+                unraveling near the end is a moment where the simulation cracks
+                and reality (repressed emotion) breaks through.
+              </li>
+            </ul>
+
+            <h3>Audit Culture &amp; Quantification</h3>
+            <p>
+              <span class="key-term">Audit culture</span> refers to the
+              pervasive application of measurement, evaluation, and
+              accountability frameworks to human behavior, originally from
+              business and now penetrating social, educational, and personal
+              life.
+            </p>
+            <ul>
+              <li>
+                In <em>Nosedive</em>, every interaction is a continuous audit —
+                people rate each other immediately after any encounter.
+              </li>
+              <li>
+                Governance through <strong>numbers rather than trust</strong>:
+                access to housing, flights, and social circles depends entirely
+                on a score.
+              </li>
+              <li>
+                Social ratings are simulacra: they represent "likability" but no
+                longer measure real human value — they <em>create</em> reality
+                and determine social life.
+              </li>
+            </ul>
+
+            <h3>Post-Emotional Society</h3>
+            <p>
+              <span class="key-term">Post-emotional society</span> (Stjepan
+              Meštrović) describes a condition in which emotions are no longer
+              spontaneous responses but are managed, packaged, and performed for
+              strategic social effect.
+            </p>
+            <ul>
+              <li>
+                <strong>Emotions as managed performances:</strong> Smiling,
+                friendliness, and positivity become obligations rather than
+                expressions.
+              </li>
+              <li>
+                In <em>Nosedive</em>, authentic rage or sadness is dangerous
+                because it lowers your score; only curated positivity is
+                permitted.
+              </li>
+              <li>
+                <strong>The ending as liberation:</strong> Lacie's final scene
+                in jail — screaming freely at another prisoner — reads as her
+                first authentic emotion and a rejection of hyperreality.
+              </li>
+              <li>
+                <strong>Contemporary parallels:</strong> Likes, influencer
+                culture, and reputation economies replicate this post-emotional
+                dynamic today.
+              </li>
+            </ul>
+
+            <h3>Discussion Questions from the Lecture</h3>
+            <ul>
+              <li>
+                Are we already living in a version of <em>Nosedive</em> — not
+                because technology forces us to, but because we increasingly
+                perform ourselves according to what is measurable, visible, and
+                socially rewarded?
+              </li>
+              <li>
+                If social value is quantified through numbers and platforms, how
+                do we know when something — or someone — is "real," and does
+                that distinction still matter?
+              </li>
+              <li>
+                Should influencer culture be seen as a new form of audit
+                culture, where people are constantly evaluated by metrics?
+              </li>
+              <li>
+                If influencer personas are curated performances for algorithms,
+                can they be understood as <em>simulacra</em> — copies without
+                originals?
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- LT 7 -->
+        <div class="session-card">
+          <div class="session-header" onclick="toggleSession(this)">
+            <h2>LT 7 — Utopia, Power &amp; Environmental Ethics</h2>
+            <span class="tag">Dune · The Lorax · Ecocriticism ▾</span>
+          </div>
+          <div class="session-body">
+            <h3>Ecocriticism</h3>
+            <p>
+              <span class="key-term">Ecocriticism</span> is the study of how
+              literature represents the relationship between humans and the
+              environment. It connects the humanities and sciences —
+              collaborating with history, sociology, and biology to address the
+              environmental crisis. The field gained momentum in the 1990s.
+            </p>
+            <p>
+              Glotfelty and Fromm's <em>The Ecocriticism Reader</em> defines it
+              as examining the relationship between the natural environment and
+              literature — asking both "How is the natural world represented in
+              this text?" and "How does that representation reveal our cultural
+              relationship with the environment?"
+            </p>
+            <div class="quote-block">
+              Stop always putting humans on a pedestal. The Earth matters too —
+              not because it's useful to us, but because it has value on its
+              own.
+            </div>
+
+            <h3>Utopia vs. Dystopia</h3>
+            <ul>
+              <li>
+                <strong>Utopia:</strong> An ideal, harmonious world — an
+                imagined community with near-perfect qualities. From Greek,
+                literally "no place," implying an ideal, often unattainable
+                state.
+              </li>
+              <li>
+                <strong>Dystopia:</strong> A damaged, oppressive world —
+                characterized by fear, oppression, and dehumanization; often a
+                critique of real-world trends like environmental collapse,
+                extreme inequality, or technological overreach.
+              </li>
+            </ul>
+
+            <h3>Three Environmental Ethical Frameworks</h3>
+            <ul>
+              <li>
+                <span class="key-term">Anthropocentrism</span> — Focus: human
+                beings. Nature has <em>instrumental value</em> — valued for its
+                usefulness to humans. Often leads to environmental degradation
+                and overexploitation.
+              </li>
+              <li>
+                <span class="key-term">Ecocentrism</span> — Focus: the entire
+                ecological community. Nature is an interconnected system.
+                Emphasizes long-term sustainability and health of the whole
+                biosphere.
+              </li>
+              <li>
+                <span class="key-term">Biocentrism</span> — Focus: all living
+                beings (plants, animals, humans). Humans are not superior; all
+                living things have intrinsic value. Decisions prioritize the
+                wellbeing of individual organisms.
+              </li>
+            </ul>
+
+            <h3>Environmental Frameworks in <em>Dune</em></h3>
+            <ul>
+              <li>
+                <strong>Harkonnens (Anthropocentric):</strong> "Squeeze and
+                squeeze and squeeze! Give me spice!" Nature and people are
+                resources to exploit. Water is wasted; Fremen are slaves.
+              </li>
+              <li>
+                <strong>Atreides (Ecocentric):</strong> "My father came not for
+                spice, but for the strength of your people." Learn to conserve
+                water; adopt stillsuits; view sandworms as ecologically
+                important.
+              </li>
+              <li>
+                <strong>Fremen (Biocentric):</strong> "The mystery of life isn't
+                a problem to solve, but a reality to experience." Every drop of
+                water is sacred; sandworms are divine "makers of the world."
+              </li>
+            </ul>
+
+            <h3>Utopia in <em>Dune</em> — The Paradox</h3>
+            <ul>
+              <li>
+                <strong>Harkonnen Utopia:</strong> Infinite wealth via spice and
+                total control through terror → Reality: Greed destroys them;
+                Giedi Prime becomes a toxic wasteland.
+              </li>
+              <li>
+                <strong>Atreides Utopia:</strong> Sustainable spice harvesting
+                for wealth and social power → Reality: Still ultimately
+                colonizers — "better colonizers," but colonizers nonetheless.
+              </li>
+              <li>
+                <strong>Fremen Utopia:</strong> A green paradise — terraformed
+                Arrakis with water flowing freely → Reality: Terraforming would
+                kill the sandworms and destroy the desert culture that defines
+                them. In pursuing utopia, they'd create their own cultural
+                dystopia.
+              </li>
+            </ul>
+            <div class="quote-block">
+              Arrakis reveals something disturbing: one person's utopia can be
+              built on another person's dystopia. The environment that sustains
+              one group's paradise requires another group's suffering.
+            </div>
+
+            <h3>Paul's Journey — Evolving Worldviews</h3>
+            <ul>
+              <li>
+                <strong>Born:</strong> Anthropocentric (Duke's son, born to
+                rule).
+              </li>
+              <li>
+                <strong>Exile:</strong> Ecocentric (learns to survive in the
+                ecosystem, sees interconnections).
+              </li>
+              <li>
+                <strong>Becomes Fremen:</strong> Biocentric. Paul's journey
+                shows that worldviews can evolve through experience and
+                learning.
+              </li>
+            </ul>
+
+            <h3>Parallels: <em>The Lorax</em> and <em>Dune</em></h3>
+            <ul>
+              <li>
+                <strong>Human Greed:</strong> The Once-ler's mass production
+                mirrors the Empire's spice extraction.
+              </li>
+              <li>
+                <strong>Nature as Resource vs. System:</strong> Trees are
+                reduced to products in <em>The Lorax</em>; spice is taken
+                without understanding its ecological role in <em>Dune</em>.
+              </li>
+              <li>
+                <strong>Illusion of Utopia:</strong> Industrial success /
+                political power → environmental ruin / political instability.
+              </li>
+            </ul>
+
+            <h3>"There's a Rang-tan in My Bedroom"</h3>
+            <p>
+              This poem (Iceland, 2018) presents a child's perspective on a
+              displaced orangutan — then flips the perspective to reveal that
+              the human child's forest was destroyed for palm oil. It connects
+              individual consumer choices (chocolate, shampoo) to large-scale
+              deforestation, emphasizing that 25 orangutans are lost every day.
+            </p>
+          </div>
+        </div>
+
+        <!-- LT 9 -->
+        <div class="session-card">
+          <div class="session-header" onclick="toggleSession(this)">
+            <h2>
+              LT 9 — Science &amp; Religion: The Art of Perspective and
+              Coexistence
+            </h2>
+            <span class="tag"
+              >Angels &amp; Demons · NOMA · Doubt &amp; Faith ▾</span
+            >
+          </div>
+          <div class="session-body">
+            <h3>Religion in the Philippines</h3>
+            <p>
+              Most Filipinos are raised within a religion from birth — faith is
+              inherited through family, culture, and tradition. Approximately
+              79% are Roman Catholic, 6% Evangelical Christian, and 6% Muslim
+              (Philippine Statistics Authority).
+            </p>
+
+            <h3>The Ancient Clash: Science vs. Religion</h3>
+            <ul>
+              <li>
+                <strong>~400 BCE — Socrates Executed:</strong> Charged with
+                "impiety" and corrupting youth by questioning the gods of
+                Athens.
+              </li>
+              <li>
+                <strong>1630 CE — Galileo's Trial:</strong> Convicted of heresy
+                for contradicting the Church's geocentric teachings.
+              </li>
+              <li>
+                <strong>1859 CE — Darwin's <em>Origin of Species</em>:</strong>
+                Ignited worldwide debate between clergy and naturalists.
+              </li>
+            </ul>
+
+            <h3>Scientists Who Believed in God</h3>
+            <ul>
+              <li>
+                <strong>Isaac Newton:</strong> "Gravity explains the motions of
+                the planets, but it cannot explain who sets the planets in
+                motion."
+              </li>
+              <li>
+                <strong>Gregor Mendel:</strong> Father of genetics — an
+                Augustinian friar and monk.
+              </li>
+              <li>
+                <strong>James Clerk Maxwell:</strong> "I have looked into most
+                philosophical systems, and I have seen that none will work
+                without a God."
+              </li>
+              <li>
+                <strong>Georges Lemaître:</strong> Proposed the Big Bang but saw
+                no conflict between his faith and his science.
+              </li>
+            </ul>
+
+            <h3>What Do We Mean by "God"?</h3>
+            <ul>
+              <li>
+                <span class="key-term">Personal God</span> — Omniscient,
+                omnipotent; intervenes in human affairs. The God of most major
+                religions.
+              </li>
+              <li>
+                <span class="key-term">Deist God</span> — A creator who set the
+                universe in motion but does not intervene. Believed by many
+                Enlightenment thinkers.
+              </li>
+              <li>
+                <span class="key-term">Spinoza's God</span> — God and the
+                universe are the same thing. Einstein said: "I believe in
+                Spinoza's God."
+              </li>
+              <li>
+                <span class="key-term">The Logos / Precision</span> — "God" as
+                the breathtaking mathematical precision of the universe — its
+                fine-tuning.
+              </li>
+            </ul>
+
+            <h3>NOMA — Non-Overlapping Magisteria</h3>
+            <p>
+              Stephen Jay Gould (Harvard, 1997) proposed that science and
+              religion operate in separate, non-overlapping domains:
+            </p>
+            <ul>
+              <li>
+                <strong>Science (Empirical Realm):</strong> "What is the
+                universe made of?" / "How do things work?" / "What are the
+                facts?" — "Science tells you how a star burns."
+              </li>
+              <li>
+                <strong>Religion (Ultimate Meaning &amp; Moral Value):</strong>
+                "Why are we here?" / "What is right and wrong?" / "What gives
+                life meaning?" — "Religion explores why we find the starlight
+                beautiful."
+              </li>
+            </ul>
+
+            <h3>Angels &amp; Demons — Science and Religion in Conflict</h3>
+            <ul>
+              <li><strong>Setting:</strong> Vatican City, present day.</li>
+              <li>
+                <strong>Threat:</strong> Stolen antimatter (science) used as a
+                weapon.
+              </li>
+              <li>
+                <strong>Conflict:</strong> The Camerlengo stages a crisis to
+                restore faith — manipulating science to create a "miracle,"
+                believing fear will bring people back to religion.
+              </li>
+              <li>
+                <strong>Resolution:</strong> Robert Langdon and the Church
+                cooperate. Crisis is solved through collaboration, not conflict.
+              </li>
+              <li>
+                <strong>Key Idea:</strong> Conflict between science and religion
+                is not always natural — sometimes it is <em>created</em> by
+                those with something to gain.
+              </li>
+            </ul>
+
+            <h3>Doubt as Common Ground</h3>
+            <p>Both science and faith are built on the willingness to doubt:</p>
+            <ul>
+              <li>
+                <strong>Karl Popper:</strong> "A theory is only scientific if it
+                can be proven wrong. Science is built on doubt."
+              </li>
+              <li>
+                <strong>Faith:</strong> "Our faith is a living thing precisely
+                because it walks hand in hand with doubt. If there was only
+                certainty and no doubt, there would be no mystery, and therefore
+                no need for faith."
+              </li>
+              <li>
+                <strong>Feynman:</strong> The most important thing a scientist
+                can do is acknowledge that they "don't know."
+              </li>
+              <li>
+                <strong>Newton at the edge of knowledge:</strong> Found mystery,
+                not certainty.
+              </li>
+            </ul>
+            <div class="quote-block">
+              A living system, whether faith or science, does not avoid failure.
+              It transforms it. Faith is not certainty — it is the courage to
+              continue inside doubt.
+            </div>
+            <p>
+              <strong>Conclusion:</strong> The tension between science and
+              religion is not a binary war between facts and faith — it is an
+              ongoing conversation between two ways of seeking meaning. Both
+              disciplines thrive on questioning, humility, and the willingness
+              to say "I don't know."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TRUE / FALSE ==================== -->
+      <div id="tab-tf" class="tab-panel">
+        <h2 class="section-title">True or False</h2>
+        <p class="section-sub">30 statements · Sessions 25, LT7, LT9</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="tf-progress" style="width: 0%"></div>
+        </div>
+        <div class="score-badge">
+          Score: <strong id="tf-score-live">0</strong> / 30
+        </div>
+        <br /><br />
+        <div id="tf-container"></div>
+        <div class="quiz-controls">
+          <span class="final-score" id="tf-final"></span>
+          <div style="display: flex; gap: 0.8rem">
+            <button class="btn outline" onclick="resetTF()">Reset</button>
+            <button class="btn" onclick="checkTF()">Check All</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== MATCHING ==================== -->
+      <div id="tab-match" class="tab-panel">
+        <h2 class="section-title">Matching Type</h2>
+        <p class="section-sub">25 pairs · Click a term, then its definition</p>
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            id="match-progress"
+            style="width: 0%"
+          ></div>
+        </div>
+        <div class="score-badge">
+          Matched: <strong id="match-score">0</strong> /
+          <span id="match-total">25</span>
+        </div>
+        <br /><br />
+        <div id="matching-container"></div>
+        <div class="quiz-controls">
+          <span class="match-final" id="match-final"></span>
+          <button class="btn outline" onclick="resetMatching()">Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      /* ─── TAB LOGIC ─── */
+      function showTab(id, btn) {
+        document
+          .querySelectorAll(".tab-panel")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll("nav button")
+          .forEach((b) => b.classList.remove("active"));
+        document.getElementById("tab-" + id).classList.add("active");
+        btn.classList.add("active");
+      }
+
+      function toggleSession(header) {
+        const body = header.nextElementSibling;
+        body.classList.toggle("open");
+        const tag = header.querySelector(".tag");
+        tag.textContent = tag.textContent.replace(
+          body.classList.contains("open") ? "▸" : "▾",
+          body.classList.contains("open") ? "▾" : "▸",
+        );
+      }
+
+      /* ─── TRUE/FALSE DATA ─── */
+      const tfData = [
+        // Session 25
+        {
+          q: "Postmodernism is characterized by its embrace of grand narratives like Marxism and scientific progress.",
+          a: false,
+          exp: "False — postmodernism rejects grand narratives, arguing they oversimplify human experience.",
+        },
+        {
+          q: "According to Baudrillard, a simulacrum is a copy that refers to an original reality.",
+          a: false,
+          exp: "False — a simulacrum eventually stops referring to any original reality and refers only to other signs.",
+        },
+        {
+          q: "In Nosedive, the social rating system functions as an audit culture, governing access to resources based on numerical scores.",
+          a: true,
+          exp: "True — access to housing, flights, and social circles depends entirely on one's numerical rating.",
+        },
+        {
+          q: "Hyperreality refers to a reality that is more authentic and unmediated than everyday experience.",
+          a: false,
+          exp: "False — hyperreality is where simulations replace and exceed reality, making the original indistinguishable.",
+        },
+        {
+          q: "Lacie's final emotional outburst in jail can be read as her first moment of authentic emotion in the episode.",
+          a: true,
+          exp: "True — the ending represents a rupture of the simulation, where repressed genuine emotion finally breaks through.",
+        },
+        {
+          q: "In a post-emotional society, emotions are spontaneous and unmanaged responses to life events.",
+          a: false,
+          exp: "False — in a post-emotional society, emotions are managed, packaged, and performed for strategic social effect.",
+        },
+        {
+          q: "Deconstruction, associated with Derrida, reveals the internal contradictions and instability of meaning.",
+          a: true,
+          exp: "True — deconstruction exposes how texts undermine their own claims to stable meaning.",
+        },
+        {
+          q: "The ratings in Nosedive measure authentic human value and reflect genuine moral worth.",
+          a: false,
+          exp: "False — the ratings are simulacra; they no longer measure real human value but instead create social reality.",
+        },
+        {
+          q: "Baudrillard used artificial 'apple flavor' to illustrate how simulacra refer to the idea of a thing, not the thing itself.",
+          a: true,
+          exp: "True — artificial apple flavor refers to the idea of 'appleness,' not to real apples.",
+        },
+        {
+          q: "Influencer personas can be understood as simulacra — copies without originals — according to Baudrillard's framework.",
+          a: true,
+          exp: "True — curated online personas are constructed images with no clear authentic original self behind them.",
+        },
+
+        // LT 7
+        {
+          q: "Ecocriticism gained significant momentum in the 1970s.",
+          a: false,
+          exp: "False — ecocriticism gained momentum in the 1990s.",
+        },
+        {
+          q: "Anthropocentrism views nature as having intrinsic value independent of its usefulness to humans.",
+          a: false,
+          exp: "False — anthropocentrism views nature as having instrumental value for human use. Biocentrism holds intrinsic value for all life.",
+        },
+        {
+          q: "The Harkonnens in Dune represent an ecocentric worldview because they prioritize the ecological system of Arrakis.",
+          a: false,
+          exp: "False — the Harkonnens represent anthropocentrism — they see nature and people purely as resources to exploit.",
+        },
+        {
+          q: "The Fremen's relationship with sandworms reflects a biocentric worldview, treating them as divine and sacred.",
+          a: true,
+          exp: "True — the Fremen call sandworms 'makers of the world' and treat them with reverence, embodying biocentrism.",
+        },
+        {
+          q: "Paul's journey in Dune shows that environmental worldviews are fixed and cannot change over time.",
+          a: false,
+          exp: "False — Paul begins anthropocentric, becomes ecocentric in exile, and then biocentric as a Fremen, showing worldviews evolve.",
+        },
+        {
+          q: "The Fremen utopia of a terraformed, green Arrakis would paradoxically destroy their own culture and the sandworms they revere.",
+          a: true,
+          exp: "True — terraforming would kill the sandworms and erase the desert culture that defines Fremen identity.",
+        },
+        {
+          q: "According to ecocriticism, literary texts reveal our cultural relationship with the natural world.",
+          a: true,
+          exp: "True — ecocriticism asks how texts represent nature and what those representations reveal about human-nature relationships.",
+        },
+        {
+          q: "The Lorax and Dune both depict the illusion of utopia built on environmental exploitation.",
+          a: true,
+          exp: "True — both texts show industrial/political success leading to environmental ruin and instability.",
+        },
+        {
+          q: "A dystopia typically imagines a society with near-perfect qualities and harmonious living conditions.",
+          a: false,
+          exp: "False — that is the definition of utopia. Dystopia is a damaged, oppressive world characterized by fear and dehumanization.",
+        },
+        {
+          q: "The 'Rang-tan' poem connects individual consumer choices like buying palm-oil products to large-scale deforestation.",
+          a: true,
+          exp: "True — the poem links chocolate and shampoo containing palm oil to the destruction of orangutan habitats.",
+        },
+
+        // LT 9
+        {
+          q: "NOMA, proposed by Stephen Jay Gould, argues that science and religion occupy non-overlapping domains of inquiry.",
+          a: true,
+          exp: "True — NOMA holds that science covers empirical facts while religion addresses ultimate meaning and moral value.",
+        },
+        {
+          q: "Galileo was executed for contradicting the Church's geocentric teachings about the solar system.",
+          a: false,
+          exp: "False — Galileo was tried and convicted of heresy but was not executed. He was placed under house arrest.",
+        },
+        {
+          q: "Gregor Mendel, the father of genetics, was an Augustinian friar and monk.",
+          a: true,
+          exp: "True — Mendel was both a pioneering scientist and a religious man, embodying the coexistence of science and faith.",
+        },
+        {
+          q: "Einstein believed in the same personal, interventionist God as most major world religions.",
+          a: false,
+          exp: "False — Einstein said he believed in 'Spinoza's God' — the universe itself as God — not a personal interventionist deity.",
+        },
+        {
+          q: "Karl Popper argued that science is built on certainty, not doubt.",
+          a: false,
+          exp: "False — Popper argued that a theory is only scientific if it can be proven wrong; science is built on doubt.",
+        },
+        {
+          q: "In Angels & Demons, the conflict between science and religion is ultimately resolved through collaboration.",
+          a: true,
+          exp: "True — Robert Langdon and the Church cooperate to solve the crisis, showing science and religion can work together.",
+        },
+        {
+          q: "The Camerlengo in Angels & Demons manipulates a scientific event to create a 'miracle' and restore faith.",
+          a: true,
+          exp: "True — the Camerlengo stages a crisis using stolen antimatter to manufacture what appears to be divine intervention.",
+        },
+        {
+          q: "According to NOMA, science can answer questions like 'Why are we here?' and 'What gives life meaning?'",
+          a: false,
+          exp: "False — according to NOMA, those are questions in religion's domain. Science addresses empirical facts, not ultimate meaning.",
+        },
+        {
+          q: "Georges Lemaître proposed the Big Bang theory and believed it contradicted his Catholic faith.",
+          a: false,
+          exp: "False — Lemaître saw no conflict between his faith and his science, believing both pointed to the same creative moment.",
+        },
+        {
+          q: "The lecture's conclusion suggests that both science and religion thrive on questioning, humility, and the capacity to say 'I don't know.'",
+          a: true,
+          exp: "True — the lecture frames doubt not as weakness but as the shared foundation of both scientific and religious inquiry.",
+        },
+      ];
+
+      let tfAnswers = new Array(tfData.length).fill(null);
+      let tfChecked = false;
+      let tfCorrectCount = 0;
+
+      function buildTF() {
+        tfAnswers = new Array(tfData.length).fill(null);
+        tfChecked = false;
+        tfCorrectCount = 0;
+        document.getElementById("tf-score-live").textContent = 0;
+        document.getElementById("tf-final").textContent = "";
+        document.getElementById("tf-progress").style.width = "0%";
+        const container = document.getElementById("tf-container");
+        container.innerHTML = tfData
+          .map(
+            (item, i) => `
+          <div class="q-card" id="qcard-${i}">
+            <div class="q-num">Question ${i + 1} of ${tfData.length}</div>
+            <div class="q-text">${item.q}</div>
+            <div class="tf-options">
+              <button class="tf-btn" id="tbtn-${i}" onclick="selectTF(${i}, true)">True</button>
+              <button class="tf-btn" id="fbtn-${i}" onclick="selectTF(${i}, false)">False</button>
+            </div>
+            <div class="feedback" id="fb-${i}"></div>
+          </div>`,
+          )
+          .join("");
+      }
+
+      function selectTF(i, val) {
+        if (tfChecked) return;
+        tfAnswers[i] = val;
+        document.getElementById("tbtn-" + i).className =
+          "tf-btn" + (val ? " sel-true" : "");
+        document.getElementById("fbtn-" + i).className =
+          "tf-btn" + (!val ? " sel-false" : "");
+        const answered = tfAnswers.filter((a) => a !== null).length;
+        document.getElementById("tf-progress").style.width =
+          (answered / tfData.length) * 100 + "%";
+      }
+
+      function checkTF() {
+        tfChecked = true;
+        tfCorrectCount = 0;
+        tfData.forEach((item, i) => {
+          const card = document.getElementById("qcard-" + i);
+          const tBtn = document.getElementById("tbtn-" + i);
+          const fBtn = document.getElementById("fbtn-" + i);
+          const fb = document.getElementById("fb-" + i);
+          if (tfAnswers[i] === null) {
+            fb.textContent =
+              "— Not answered. Correct: " +
+              (item.a ? "True" : "False") +
+              ". " +
+              item.exp;
+            fb.className = "feedback show wrong";
+            return;
+          }
+          if (tfAnswers[i] === item.a) {
+            tfCorrectCount++;
+            card.classList.add("correct");
+            (item.a ? tBtn : fBtn).className = "tf-btn result-correct";
+            fb.textContent = "✓ Correct!";
+            fb.className = "feedback show correct";
+          } else {
+            card.classList.add("incorrect");
+            (tfAnswers[i] ? tBtn : fBtn).className = "tf-btn result-wrong";
+            (item.a ? tBtn : fBtn).className = "tf-btn result-correct";
+            fb.textContent = "✗ Incorrect. " + item.exp;
+            fb.className = "feedback show wrong";
+          }
+        });
+        document.getElementById("tf-score-live").textContent = tfCorrectCount;
+        document.getElementById("tf-final").textContent =
+          `Final Score: ${tfCorrectCount}/${tfData.length} (${Math.round((tfCorrectCount / tfData.length) * 100)}%)`;
+        updateHeaderScores();
+      }
+
+      function resetTF() {
+        buildTF();
+        updateHeaderScores();
+      }
+
+      /* ─── MATCHING DATA ─── */
+      const matchSets = [
+        {
+          term: "Simulacra",
+          def: "A copy or representation that no longer refers to any original reality",
+        },
+        {
+          term: "Hyperreality",
+          def: "The collapse of the distinction between the real and its representation",
+        },
+        {
+          term: "Audit culture",
+          def: "The pervasive application of measurement and evaluation to human behavior",
+        },
+        {
+          term: "Post-emotional society",
+          def: "A condition where emotions are managed and performed rather than genuinely felt",
+        },
+        {
+          term: "Deconstruction (Derrida)",
+          def: "A method revealing internal contradictions and instability of meaning in texts",
+        },
+        {
+          term: "Lacie's jail scene",
+          def: "The moment in Nosedive read as a rupture of simulation and authentic emotion",
+        },
+        {
+          term: "Ecocriticism",
+          def: "The study of how literature represents the relationship between humans and the environment",
+        },
+        {
+          term: "Anthropocentrism",
+          def: "The view that nature has instrumental value primarily for its usefulness to humans",
+        },
+        {
+          term: "Biocentrism",
+          def: "The view that all living beings have intrinsic value and humans are not superior",
+        },
+        {
+          term: "Ecocentrism",
+          def: "The view that the entire ecological community is interconnected and has value",
+        },
+        {
+          term: "Harkonnens",
+          def: "Faction in Dune representing anthropocentric exploitation of spice and people",
+        },
+        {
+          term: "Fremen",
+          def: "Faction in Dune representing a biocentric, sacred relationship with desert ecology",
+        },
+        {
+          term: "NOMA",
+          def: "Stephen Jay Gould's principle that science and religion occupy non-overlapping domains",
+        },
+        {
+          term: "Spinoza's God",
+          def: "The concept that God and the universe are identical — embraced by Einstein",
+        },
+        {
+          term: "Karl Popper",
+          def: "Philosopher who argued a theory is only scientific if it can be proven wrong",
+        },
+        {
+          term: "Gregor Mendel",
+          def: "Father of genetics who was also an Augustinian friar — embodying science and faith",
+        },
+        {
+          term: "Georges Lemaître",
+          def: "Priest and scientist who proposed the Big Bang and saw no conflict with his faith",
+        },
+        {
+          term: "Deist God",
+          def: "A creator who set the universe in motion but does not intervene in human affairs",
+        },
+        {
+          term: "Rang-tan poem",
+          def: "2018 text connecting palm oil consumer choices to orangutan habitat destruction",
+        },
+        {
+          term: "Paul Atreides",
+          def: "Character whose worldview evolves from anthropocentric to ecocentric to biocentric",
+        },
+        {
+          term: "Dystopia",
+          def: "An imagined society characterized by fear, oppression, and dehumanization",
+        },
+        {
+          term: "Camerlengo (Angels & Demons)",
+          def: "Character who stages a fake miracle using antimatter to restore public faith",
+        },
+        {
+          term: "Postmodernism",
+          def: "Intellectual movement rejecting grand narratives and questioning objective reality",
+        },
+        {
+          term: "Grand narrative",
+          def: "A large overarching story like Marxism or scientific progress that postmodernism rejects",
+        },
+        {
+          term: "Feynman on doubt",
+          def: "Scientist who said the most important thing is to acknowledge that you 'don't know'",
+        },
+      ];
+
+      let selectedTermIdx = null;
+      let matchedPairs = 0;
+      let shuffledDefs = [];
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function buildMatching() {
+        shuffledDefs = shuffle(matchSets.map((m, i) => ({ ...m, origIdx: i })));
+        matchedPairs = 0;
+        selectedTermIdx = null;
+        document.getElementById("match-score").textContent = 0;
+        document.getElementById("match-total").textContent = matchSets.length;
+        document.getElementById("match-final").textContent = "";
+        document.getElementById("match-progress").style.width = "0%";
+        const container = document.getElementById("matching-container");
+        container.innerHTML = `
+          <div class="matching-grid">
+            <div>
+              <div class="match-col-title">Terms</div>
+              ${matchSets
+                .map(
+                  (m, i) => `
+                <div class="match-item" id="term-${i}" onclick="selectTermM(${i})">
+                  <span class="match-letter">${String.fromCharCode(65 + (i % 26))}.</span>
+                  <span>${m.term}</span>
+                </div>`,
+                )
+                .join("")}
+            </div>
+            <div>
+              <div class="match-col-title">Definitions</div>
+              ${shuffledDefs
+                .map(
+                  (m, i) => `
+                <div class="match-item" id="def-${i}" onclick="selectDefM(${i})">
+                  <span class="match-letter">${i + 1}.</span>
+                  <span>${m.def}</span>
+                </div>`,
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }
+
+      function selectTermM(idx) {
+        const el = document.getElementById("term-" + idx);
+        if (el.classList.contains("matched")) return;
+        document
+          .querySelectorAll("#matching-container .match-item")
+          .forEach((e) => {
+            if (!e.classList.contains("matched"))
+              e.classList.remove("selected");
+          });
+        el.classList.add("selected");
+        selectedTermIdx = idx;
+      }
+
+      function selectDefM(idx) {
+        const el = document.getElementById("def-" + idx);
+        if (el.classList.contains("matched")) return;
+        if (selectedTermIdx === null) {
+          document
+            .querySelectorAll("#matching-container .match-item")
+            .forEach((e) => {
+              if (!e.classList.contains("matched"))
+                e.classList.remove("selected");
+            });
+          el.classList.add("selected");
+          return;
+        }
+        const termIdx = selectedTermIdx;
+        const defOrigIdx = shuffledDefs[idx].origIdx;
+        if (termIdx === defOrigIdx) {
+          document
+            .getElementById("term-" + termIdx)
+            .classList.remove("selected");
+          document.getElementById("term-" + termIdx).classList.add("matched");
+          el.classList.add("matched");
+          matchedPairs++;
+          document.getElementById("match-score").textContent = matchedPairs;
+          document.getElementById("match-progress").style.width =
+            (matchedPairs / matchSets.length) * 100 + "%";
+          if (matchedPairs === matchSets.length) {
+            document.getElementById("match-final").textContent =
+              "✓ All matched! Perfect score.";
+          }
+          updateHeaderScores();
+        } else {
+          document
+            .getElementById("term-" + termIdx)
+            .classList.add("wrong-match");
+          el.classList.add("wrong-match");
+          setTimeout(() => {
+            document
+              .getElementById("term-" + termIdx)
+              .classList.remove("wrong-match", "selected");
+            el.classList.remove("wrong-match", "selected");
+          }, 600);
+        }
+        selectedTermIdx = null;
+      }
+
+      function resetMatching() {
+        buildMatching();
+        updateHeaderScores();
+      }
+
+      /* ─── HEADER SCORE SYNC ─── */
+      function updateHeaderScores() {
+        const tf = tfChecked ? tfCorrectCount : 0;
+        const mt = matchedPairs;
+        document.getElementById("hdr-tf").textContent =
+          tf + " / " + tfData.length;
+        document.getElementById("hdr-mt").textContent =
+          mt + " / " + matchSets.length;
+        document.getElementById("hdr-tot").textContent =
+          tf + mt + " / " + (tfData.length + matchSets.length);
+      }
+
+      /* ─── INIT ─── */
+      buildTF();
+      buildMatching();
+    </script>
+  </body>
+</html>
